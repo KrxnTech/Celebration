@@ -12,6 +12,7 @@ import { PersonalPhraseSection } from './components/PersonalPhraseSection';
 import { RelationshipTimeline } from './components/RelationshipTimeline';
 import { FuturePromisesSection } from './components/FuturePromisesSection';
 import { Footer } from './components/Footer';
+import { FloatingMusicPlayer } from './components/FloatingMusicPlayer';
 
 export const App: React.FC = () => {
   const [hasEntered, setHasEntered] = useState<boolean>(false);
@@ -85,6 +86,9 @@ export const App: React.FC = () => {
 
           {/* Footer */}
           <Footer couple={relationshipData.couple} />
+
+          {/* Floating Romantic Music Player */}
+          <FloatingMusicPlayer />
         </div>
       )}
     </div>

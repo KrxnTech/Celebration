@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Heart, Sparkles, Menu, X, Flower2 } from 'lucide-react';
+import { Heart, Sparkles, Menu, X, Flower2, Volume2, VolumeX } from 'lucide-react';
+import { romanticAudio } from '../utils/audioHelper';
 
 interface NavigationProps {
   herName: string;
@@ -18,6 +19,7 @@ export const Navigation: React.FC<NavigationProps> = ({
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isPlayingMusic, setIsPlayingMusic] = useState(romanticAudio.isPlaying());
 
   useEffect(() => {
     const handleScroll = () => {
@@ -26,6 +28,17 @@ export const Navigation: React.FC<NavigationProps> = ({
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    const unsubscribe = romanticAudio.subscribe((playing) => {
+      setIsPlayingMusic(playing);
+    });
+    return unsubscribe;
+  }, []);
+
+  const toggleMusic = () => {
+    romanticAudio.toggle();
+  };
 
   const navLinks = [
     { label: 'Letter', href: '#love-letter' },
@@ -40,13 +53,14 @@ export const Navigation: React.FC<NavigationProps> = ({
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${isScrolled
-          ? 'bg-white/90 backdrop-blur-md border-b border-pink-200/60 py-2 shadow-sm'
-          : 'bg-transparent py-3.5'
-          }`}
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+          isScrolled
+            ? 'bg-white/90 backdrop-blur-md border-b border-pink-200/60 py-2 shadow-sm'
+            : 'bg-transparent py-3.5'
+        }`}
       >
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
-          {/* Logo / Brand (Never wraps, reduced size, lighter weight) */}
+          {/* Logo / Brand */}
           <a
             href="#hero"
             className="flex items-center gap-2 group cursor-pointer shrink-0 whitespace-nowrap"
@@ -64,7 +78,7 @@ export const Navigation: React.FC<NavigationProps> = ({
             </div>
           </a>
 
-          {/* Desktop Nav Links (Poppins, lighter weight, reduced size) */}
+          {/* Desktop Nav Links */}
           <nav className="hidden xl:flex items-center gap-3.5 2xl:gap-5 shrink-0 whitespace-nowrap">
             {navLinks.map((link) => (
               <a
@@ -77,15 +91,40 @@ export const Navigation: React.FC<NavigationProps> = ({
             ))}
           </nav>
 
-          {/* Desktop Controls (Petals, Envelope Replay) */}
+          {/* Desktop Controls (Music Toggle, Petals, Envelope Replay) */}
           <div className="hidden xl:flex items-center gap-2 shrink-0 whitespace-nowrap">
+            {/* Music Turn Off / Play Toggle */}
+            <button
+              onClick={toggleMusic}
+              className={`px-3 py-1 rounded-full border text-[11px] font-poppins font-medium tracking-wide transition-all flex items-center gap-1.5 shrink-0 whitespace-nowrap cursor-pointer shadow-sm ${
+                isPlayingMusic
+                  ? 'bg-pink-100 hover:bg-pink-200 text-pink-800 border-pink-300'
+                  : 'bg-white hover:bg-pink-50 text-pink-700 border-pink-200'
+              }`}
+              title={isPlayingMusic ? 'Click to turn off song' : 'Click to play song'}
+              aria-label="Toggle Background Music"
+            >
+              {isPlayingMusic ? (
+                <>
+                  <Volume2 className="w-3.5 h-3.5 text-pink-600 animate-pulse" />
+                  <span>Music (8%)</span>
+                </>
+              ) : (
+                <>
+                  <VolumeX className="w-3.5 h-3.5 text-pink-400" />
+                  <span>Music Off</span>
+                </>
+              )}
+            </button>
+
             {/* Petals Toggle */}
             <button
               onClick={onTogglePetals}
-              className={`p-1.5 rounded-full border transition-all shrink-0 cursor-pointer shadow-sm ${petalsEnabled
-                ? 'bg-pink-100 border-pink-300 text-pink-600'
-                : 'bg-white/80 border-pink-200 text-pink-400'
-                }`}
+              className={`p-1.5 rounded-full border transition-all shrink-0 cursor-pointer shadow-sm ${
+                petalsEnabled
+                  ? 'bg-pink-100 border-pink-300 text-pink-600'
+                  : 'bg-white/80 border-pink-200 text-pink-400'
+              }`}
               title={petalsEnabled ? 'Disable Petals' : 'Enable Floating Petals'}
               aria-label="Toggle Rose Petals"
             >
@@ -104,6 +143,20 @@ export const Navigation: React.FC<NavigationProps> = ({
 
           {/* Mobile / Tablet Hamburger Toggle */}
           <div className="flex xl:hidden items-center gap-2 shrink-0">
+            {/* Mobile Music Toggle */}
+            <button
+              onClick={toggleMusic}
+              className={`p-1.5 rounded-full border transition-all cursor-pointer shadow-sm ${
+                isPlayingMusic
+                  ? 'bg-pink-100 border-pink-300 text-pink-700'
+                  : 'bg-white/90 border-pink-200 text-pink-400'
+              }`}
+              title={isPlayingMusic ? 'Turn off music' : 'Play music'}
+              aria-label="Toggle Music"
+            >
+              {isPlayingMusic ? <Volume2 className="w-4 h-4 text-pink-600 animate-pulse" /> : <VolumeX className="w-4 h-4" />}
+            </button>
+
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className="p-1.5 rounded-full bg-white/90 border border-pink-200 text-pink-700 shadow-sm cursor-pointer"
@@ -132,6 +185,30 @@ export const Navigation: React.FC<NavigationProps> = ({
           </nav>
 
           <div className="space-y-2.5 pt-5 border-t border-pink-200/60">
+            {/* Mobile Music Turn Off Button */}
+            <button
+              onClick={() => {
+                toggleMusic();
+              }}
+              className={`w-full py-2.5 rounded-full border text-xs font-poppins font-medium tracking-wide flex items-center justify-center gap-1.5 cursor-pointer shadow-sm ${
+                isPlayingMusic
+                  ? 'bg-pink-100 border-pink-300 text-pink-800'
+                  : 'bg-white border-pink-200 text-pink-700'
+              }`}
+            >
+              {isPlayingMusic ? (
+                <>
+                  <VolumeX className="w-3.5 h-3.5 text-pink-600" />
+                  <span>Turn Off Music (8% Volume)</span>
+                </>
+              ) : (
+                <>
+                  <Volume2 className="w-3.5 h-3.5 text-pink-500" />
+                  <span>Play Romantic Background Song</span>
+                </>
+              )}
+            </button>
+
             <button
               onClick={() => {
                 onTogglePetals();

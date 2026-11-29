@@ -31,7 +31,7 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({ song, herName }) => {
   }, [isPlaying]);
 
   const togglePlayback = () => {
-    const nextState = romanticAudio.toggle(song.audioSrc);
+    const nextState = romanticAudio.toggle();
     setIsPlaying(nextState);
   };
 

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, Heart } from 'lucide-react';
 import confetti from 'canvas-confetti';
+import { romanticAudio } from '../utils/audioHelper';
 
 interface EnvelopeIntroProps {
   onOpen: () => void;
@@ -45,6 +46,8 @@ export const EnvelopeIntro: React.FC<EnvelopeIntroProps> = ({ onOpen, herName, m
   };
 
   const handleEnterWorld = () => {
+    // Start the gentle romantic song at 8% volume on user gesture
+    romanticAudio.play();
     onOpen();
   };
 
