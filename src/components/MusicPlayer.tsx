@@ -211,6 +211,9 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({ song, herName }) => {
                   {isMuted ? <VolumeX className="w-4 h-4 text-rose-500" /> : <Volume2 className="w-4 h-4" />}
                 </button>
                 <input
+                  id="player-volume"
+                  name="player-volume"
+                  aria-label="Volume control slider"
                   type="range"
                   min="0"
                   max="1"

@@ -453,6 +453,9 @@ export const BouquetStudio: React.FC<BouquetStudioProps> = ({ herName, myName })
               5. Personal Handwritten Card
             </label>
             <textarea
+              id="bouquet-note"
+              name="bouquet-note"
+              aria-label="Personal handwritten card note"
               value={noteMessage}
               onChange={(e) => setNoteMessage(e.target.value)}
               rows={2}
