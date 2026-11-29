@@ -53,11 +53,10 @@ export const MemoryJournal: React.FC<MemoryJournalProps> = ({ entries, herName }
           <button
             key={entry.id}
             onClick={() => setCurrentPage(idx)}
-            className={`px-2.5 py-1 rounded-full text-[11px] font-poppins font-medium transition-all flex items-center gap-1 cursor-pointer shadow-sm ${
-              currentPage === idx
-                ? 'bg-gradient-to-r from-pink-600 to-rose-600 text-white shadow-md scale-105 border border-white'
-                : 'bg-white hover:bg-pink-50 text-pink-800 border border-pink-200'
-            }`}
+            className={`px-2.5 py-1 rounded-full text-[11px] font-poppins font-medium transition-all flex items-center gap-1 cursor-pointer shadow-sm ${currentPage === idx
+              ? 'bg-gradient-to-r from-pink-600 to-rose-600 text-white shadow-md scale-105 border border-white'
+              : 'bg-white hover:bg-pink-50 text-pink-800 border border-pink-200'
+              }`}
           >
             <Bookmark className={`w-2.5 h-2.5 ${currentPage === idx ? 'text-white' : 'text-pink-400'}`} />
             <span>#{idx + 1}</span>
@@ -139,11 +138,10 @@ export const MemoryJournal: React.FC<MemoryJournalProps> = ({ entries, herName }
             <button
               onClick={handlePrev}
               disabled={currentPage === 0}
-              className={`px-3 py-1.5 rounded-lg text-xs font-poppins font-medium uppercase tracking-wider flex items-center gap-1 transition-all cursor-pointer ${
-                currentPage === 0
-                  ? 'opacity-30 cursor-not-allowed text-pink-400'
-                  : 'bg-white hover:bg-pink-50 text-pink-800 shadow-sm border border-pink-200'
-              }`}
+              className={`px-3 py-1.5 rounded-lg text-xs font-poppins font-medium uppercase tracking-wider flex items-center gap-1 transition-all cursor-pointer ${currentPage === 0
+                ? 'opacity-30 cursor-not-allowed text-pink-400'
+                : 'bg-white hover:bg-pink-50 text-pink-800 shadow-sm border border-pink-200'
+                }`}
             >
               <ChevronLeft className="w-3.5 h-3.5" />
               <span>Previous</span>
@@ -156,11 +154,10 @@ export const MemoryJournal: React.FC<MemoryJournalProps> = ({ entries, herName }
             <button
               onClick={handleNext}
               disabled={currentPage === entries.length - 1}
-              className={`px-3 py-1.5 rounded-lg text-xs font-poppins font-medium uppercase tracking-wider flex items-center gap-1 transition-all cursor-pointer ${
-                currentPage === entries.length - 1
-                  ? 'opacity-30 cursor-not-allowed text-pink-400'
-                  : 'bg-white hover:bg-pink-50 text-pink-800 shadow-sm border border-pink-200'
-              }`}
+              className={`px-3 py-1.5 rounded-lg text-xs font-poppins font-medium uppercase tracking-wider flex items-center gap-1 transition-all cursor-pointer ${currentPage === entries.length - 1
+                ? 'opacity-30 cursor-not-allowed text-pink-400'
+                : 'bg-white hover:bg-pink-50 text-pink-800 shadow-sm border border-pink-200'
+                }`}
             >
               <span>Next</span>
               <ChevronRight className="w-3.5 h-3.5" />

@@ -40,11 +40,10 @@ export const Navigation: React.FC<NavigationProps> = ({
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-          isScrolled
-            ? 'bg-white/90 backdrop-blur-md border-b border-pink-200/60 py-2 shadow-sm'
-            : 'bg-transparent py-3.5'
-        }`}
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${isScrolled
+          ? 'bg-white/90 backdrop-blur-md border-b border-pink-200/60 py-2 shadow-sm'
+          : 'bg-transparent py-3.5'
+          }`}
       >
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
           {/* Logo / Brand (Never wraps, reduced size, lighter weight) */}
@@ -83,11 +82,10 @@ export const Navigation: React.FC<NavigationProps> = ({
             {/* Petals Toggle */}
             <button
               onClick={onTogglePetals}
-              className={`p-1.5 rounded-full border transition-all shrink-0 cursor-pointer shadow-sm ${
-                petalsEnabled
-                  ? 'bg-pink-100 border-pink-300 text-pink-600'
-                  : 'bg-white/80 border-pink-200 text-pink-400'
-              }`}
+              className={`p-1.5 rounded-full border transition-all shrink-0 cursor-pointer shadow-sm ${petalsEnabled
+                ? 'bg-pink-100 border-pink-300 text-pink-600'
+                : 'bg-white/80 border-pink-200 text-pink-400'
+                }`}
               title={petalsEnabled ? 'Disable Petals' : 'Enable Floating Petals'}
               aria-label="Toggle Rose Petals"
             >

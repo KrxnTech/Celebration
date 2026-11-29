@@ -145,20 +145,21 @@ export const ScienceCityMap: React.FC<ScienceCityMapProps> = ({ location, herNam
           </div>
         </div>
 
-        {/* Right Column: Romantic Memory Card & Photo Placeholder */}
+        {/* Right Column: Romantic Memory Card & Real Photograph */}
         <div className="lg:col-span-5 flex flex-col justify-between space-y-4">
-          {/* Aesthetic Photo Placeholder Card */}
+          {/* Aesthetic Photo Card with Real Photo */}
           <div className="bg-white/90 backdrop-blur-md rounded-2xl p-5 border border-pink-200 shadow-lg shadow-pink-100/40 flex flex-col">
-            <div className="relative w-full h-40 rounded-xl overflow-hidden bg-gradient-to-br from-[#fff0f3] via-[#ffe4e9] to-[#ffd1dc] border border-pink-200 flex flex-col items-center justify-center p-4 text-center group">
-              <div className="w-11 h-11 rounded-full bg-white border border-pink-200 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform shadow-sm">
-                <Heart className="w-5 h-5 text-pink-500 fill-pink-500/25" />
+            <div className="relative w-full h-48 rounded-xl overflow-hidden bg-[#fff8fa] border border-pink-100 flex items-center justify-center p-1 group">
+              <img
+                src="/images/gallery/Screenshot 2026-11-29 082350.png"
+                alt="Hettu & Krishuuu at Science City"
+                className="w-full h-full object-contain rounded-lg group-hover:scale-105 transition-transform duration-300"
+              />
+              <div className="absolute bottom-2 left-2 right-2 px-2.5 py-1 rounded-lg bg-white/90 backdrop-blur-sm text-center shadow-sm">
+                <span className="font-poppins text-[10.5px] text-pink-700 font-medium">
+                  Science City Mirror Maze • Hettu & Krishuuu 🌸
+                </span>
               </div>
-              <span className="font-poppins text-[11px] uppercase tracking-wider text-pink-700 font-semibold block mb-0.5">
-                Our Future Photograph Here
-              </span>
-              <p className="font-poppins text-[11px] text-pink-800/75 max-w-xs font-normal">
-                Reserved for the day we walk together through Science City, hand in hand.
-              </p>
             </div>
 
             {/* Location Description */}

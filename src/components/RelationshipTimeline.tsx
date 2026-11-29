@@ -74,18 +74,16 @@ export const RelationshipTimeline: React.FC<RelationshipTimelineProps> = ({ time
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.5, delay: 0.08 }}
-                className={`relative flex items-center ${
-                  isEven ? 'md:flex-row-reverse' : 'md:flex-row'
-                } flex-row`}
+                className={`relative flex items-center ${isEven ? 'md:flex-row-reverse' : 'md:flex-row'
+                  } flex-row`}
               >
                 {/* Node Icon on Center Spine */}
                 <div className="absolute left-5 md:left-1/2 -translate-x-1/2 z-20 flex items-center justify-center">
                   <div
-                    className={`w-10 h-10 rounded-full flex items-center justify-center shadow-md border transition-transform hover:scale-105 ${
-                      item.isMilestone
-                        ? 'bg-gradient-to-tr from-pink-600 to-rose-600 border-white text-white'
-                        : 'bg-white border-pink-200'
-                    }`}
+                    className={`w-10 h-10 rounded-full flex items-center justify-center shadow-md border transition-transform hover:scale-105 ${item.isMilestone
+                      ? 'bg-gradient-to-tr from-pink-600 to-rose-600 border-white text-white'
+                      : 'bg-white border-pink-200'
+                      }`}
                   >
                     {getIcon(item.iconName)}
                   </div>
@@ -93,22 +91,19 @@ export const RelationshipTimeline: React.FC<RelationshipTimelineProps> = ({ time
 
                 {/* Content Card (Reduced sizes, lighter weights) */}
                 <div
-                  className={`w-full md:w-1/2 pl-14 md:pl-0 ${
-                    isEven ? 'md:pr-10 md:text-right' : 'md:pl-10 md:text-left'
-                  }`}
+                  className={`w-full md:w-1/2 pl-14 md:pl-0 ${isEven ? 'md:pr-10 md:text-right' : 'md:pl-10 md:text-left'
+                    }`}
                 >
                   <div
-                    className={`bg-white/95 backdrop-blur-md rounded-xl p-5 border shadow-md transition-all hover:scale-[1.01] ${
-                      item.isMilestone
-                        ? 'border-pink-300 shadow-[0_10px_25px_rgba(244,114,182,0.2)]'
-                        : 'border-pink-100'
-                    }`}
+                    className={`bg-white/95 backdrop-blur-md rounded-xl p-5 border shadow-md transition-all hover:scale-[1.01] ${item.isMilestone
+                      ? 'border-pink-300 shadow-[0_10px_25px_rgba(244,114,182,0.2)]'
+                      : 'border-pink-100'
+                      }`}
                   >
                     {/* Date Badge */}
                     <div
-                      className={`flex items-center gap-1.5 mb-1.5 ${
-                        isEven ? 'md:justify-end' : 'md:justify-start'
-                      } justify-start`}
+                      className={`flex items-center gap-1.5 mb-1.5 ${isEven ? 'md:justify-end' : 'md:justify-start'
+                        } justify-start`}
                     >
                       <span className="font-poppins text-[10.5px] font-semibold text-pink-600 uppercase tracking-wider">
                         {item.date}
