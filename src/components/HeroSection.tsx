@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Heart, Sparkles, MapPin, Feather, Gift, ChevronDown, Compass } from 'lucide-react';
+import { Heart, Sparkles, MapPin, Feather, BookOpen, ChevronDown, Compass } from 'lucide-react';
 import { RelationshipConfig } from '../types';
 
 interface HeroSectionProps {
@@ -65,11 +65,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ data }) => {
             </a>
 
             <a
-              href="#rose-bouquet"
+              href="#our-journal"
               className="px-5 py-3 rounded-full glass-card hover:border-champagne-400 text-champagne-200 font-cinzel text-xs font-semibold tracking-wider uppercase border border-champagne-400/30 transition-all flex items-center gap-2"
             >
-              <Gift className="w-4 h-4 text-rose-400" />
-              <span>Customize Bouquet</span>
+              <BookOpen className="w-4 h-4 text-champagne-300" />
+              <span>Our Journal</span>
             </a>
 
             <a
@@ -189,7 +189,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ data }) => {
       {/* Subtle Scroll Down Prompt */}
       <div className="mt-12 flex justify-center pointer-events-auto">
         <a
-          href="#rose-bouquet"
+          href="#love-letter"
           className="flex flex-col items-center gap-1 text-rose-300/50 hover:text-champagne-300 transition-colors"
         >
           <span className="font-cinzel text-[10px] uppercase tracking-[0.2em]">Scroll Our Story</span>

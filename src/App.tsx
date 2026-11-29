@@ -4,7 +4,6 @@ import { FloatingPetals } from './components/FloatingPetals';
 import { EnvelopeIntro } from './components/EnvelopeIntro';
 import { Navigation } from './components/Navigation';
 import { HeroSection } from './components/HeroSection';
-import { BouquetStudio } from './components/BouquetStudio';
 import { LoveLetterSection } from './components/LoveLetterSection';
 import { ScienceCityMap } from './components/ScienceCityMap';
 import { MemoryJournal } from './components/MemoryJournal';
@@ -48,10 +47,6 @@ export const App: React.FC = () => {
           {/* Main Sections */}
           <main className="space-y-12">
             <HeroSection data={relationshipData} />
-            <BouquetStudio
-              herName={relationshipData.couple.herName}
-              myName={relationshipData.couple.myName}
-            />
             <LoveLetterSection
               letter={relationshipData.letter}
               herName={relationshipData.couple.herName}

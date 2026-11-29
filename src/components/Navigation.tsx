@@ -35,7 +35,6 @@ export const Navigation: React.FC<NavigationProps> = ({
   };
 
   const navLinks = [
-    { label: 'Bouquet', href: '#rose-bouquet' },
     { label: 'Letter', href: '#love-letter' },
     { label: 'Our Place', href: '#our-place' },
     { label: 'Journal', href: '#our-journal' },
