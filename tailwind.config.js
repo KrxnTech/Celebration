@@ -54,6 +54,8 @@ export default {
       },
       fontFamily: {
         serif: ['"Cormorant Garamond"', 'Playfair Display', 'Georgia', 'serif'],
+        cinzel: ['"Cinzel"', 'serif'],
+        marcellus: ['"Marcellus"', '"Cormorant Garamond"', 'serif'],
         script: ['"Dancing Script"', '"Alex Brush"', 'cursive'],
         handwriting: ['"Caveat"', 'cursive'],
         sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],

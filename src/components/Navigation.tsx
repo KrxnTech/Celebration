@@ -68,7 +68,7 @@ export const Navigation: React.FC<NavigationProps> = ({
               <span className="font-serif font-bold text-base text-champagne-100 tracking-wide block leading-none">
                 {herName} × {myName}
               </span>
-              <span className="font-sans text-[10px] text-rose-300/80 tracking-widest uppercase block mt-1">
+              <span className="font-cinzel text-[9.5px] text-rose-300/80 tracking-[0.2em] uppercase block mt-1">
                 365 Days of Us ❤️
               </span>
             </div>
@@ -80,7 +80,7 @@ export const Navigation: React.FC<NavigationProps> = ({
               <a
                 key={link.label}
                 href={link.href}
-                className="font-sans text-xs tracking-wider uppercase text-rose-200/80 hover:text-champagne-300 transition-colors font-medium"
+                className="font-cinzel text-[12px] tracking-[0.18em] uppercase text-champagne-200/85 hover:text-rose-300 hover:scale-105 transition-all duration-300 font-medium relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-0 hover:after:w-full after:h-[1px] after:bg-gradient-to-r after:from-transparent after:via-champagne-400 after:to-transparent after:transition-all after:duration-300"
               >
                 {link.label}
               </a>
@@ -120,7 +120,7 @@ export const Navigation: React.FC<NavigationProps> = ({
             {/* Envelope Replay */}
             <button
               onClick={onReopenIntro}
-              className="px-3 py-1.5 rounded-full glass-card hover:border-champagne-400 text-champagne-200 text-xs font-sans tracking-wide border border-champagne-400/30 transition-all flex items-center gap-1.5"
+              className="px-3.5 py-1.5 rounded-full glass-card hover:border-champagne-400 text-champagne-200 text-[11px] font-cinzel tracking-wider border border-champagne-400/30 transition-all flex items-center gap-1.5"
             >
               <Sparkles className="w-3.5 h-3.5 text-champagne-400" />
               <span>Envelope</span>
@@ -157,7 +157,7 @@ export const Navigation: React.FC<NavigationProps> = ({
                 key={link.label}
                 href={link.href}
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="font-serif text-2xl text-champagne-100 hover:text-rose-400 transition-colors py-2 border-b border-white/10"
+                className="font-cinzel text-lg tracking-[0.16em] text-champagne-100 hover:text-rose-400 transition-colors py-2 border-b border-white/10 uppercase"
               >
                 {link.label}
               </a>
