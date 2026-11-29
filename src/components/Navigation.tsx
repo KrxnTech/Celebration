@@ -23,7 +23,7 @@ export const Navigation: React.FC<NavigationProps> = ({
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 40);
+      setIsScrolled(window.scrollY > 30);
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
@@ -51,36 +51,36 @@ export const Navigation: React.FC<NavigationProps> = ({
       <header
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
           isScrolled
-            ? 'bg-[#15050b]/85 backdrop-blur-md border-b border-rose-900/30 py-3 shadow-lg'
-            : 'bg-transparent py-5'
+            ? 'bg-[#120409]/90 backdrop-blur-md border-b border-rose-900/30 py-2.5 shadow-xl'
+            : 'bg-transparent py-4'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-          {/* Logo / Monogram */}
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+          {/* Logo / Brand (Never wraps) */}
           <a
             href="#hero"
-            className="flex items-center gap-2 group cursor-pointer"
+            className="flex items-center gap-2.5 group cursor-pointer shrink-0 whitespace-nowrap"
           >
-            <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-rose-700 to-rose-900 border border-champagne-400/60 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-tr from-rose-700 to-rose-900 border border-champagne-400/60 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform shrink-0">
               <Heart className="w-4 h-4 text-champagne-200 fill-current animate-heartbeat" />
             </div>
-            <div>
-              <span className="font-serif font-bold text-base text-champagne-100 tracking-wide block leading-none">
+            <div className="whitespace-nowrap shrink-0">
+              <span className="font-serif font-bold text-sm sm:text-base text-champagne-100 tracking-wide block leading-tight whitespace-nowrap">
                 {herName} × {myName}
               </span>
-              <span className="font-cinzel text-[9.5px] text-rose-300/80 tracking-[0.2em] uppercase block mt-1">
+              <span className="font-cinzel text-[9px] text-rose-300/80 tracking-[0.16em] uppercase block mt-0.5 whitespace-nowrap">
                 365 Days of Us ❤️
               </span>
             </div>
           </a>
 
-          {/* Desktop Nav Links */}
-          <nav className="hidden xl:flex items-center gap-6">
+          {/* Desktop Nav Links (Single line, no wrapping, responsive spacing) */}
+          <nav className="hidden xl:flex items-center gap-3.5 2xl:gap-5 shrink-0 whitespace-nowrap">
             {navLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
-                className="font-cinzel text-[12px] tracking-[0.18em] uppercase text-champagne-200/85 hover:text-rose-300 hover:scale-105 transition-all duration-300 font-medium relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-0 hover:after:w-full after:h-[1px] after:bg-gradient-to-r after:from-transparent after:via-champagne-400 after:to-transparent after:transition-all after:duration-300"
+                className="font-cinzel text-[11px] 2xl:text-[12px] tracking-[0.14em] uppercase text-champagne-200/85 hover:text-rose-300 hover:scale-105 transition-all duration-300 font-medium whitespace-nowrap shrink-0 relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-0 hover:after:w-full after:h-[1px] after:bg-gradient-to-r after:from-transparent after:via-champagne-400 after:to-transparent after:transition-all after:duration-300"
               >
                 {link.label}
               </a>
@@ -88,11 +88,11 @@ export const Navigation: React.FC<NavigationProps> = ({
           </nav>
 
           {/* Desktop Controls (Music, Petals, Envelope Replay) */}
-          <div className="hidden sm:flex items-center gap-2.5">
+          <div className="hidden xl:flex items-center gap-2.5 shrink-0 whitespace-nowrap">
             {/* Music Toggle */}
             <button
               onClick={toggleMusic}
-              className={`p-2 rounded-full border transition-all ${
+              className={`p-2 rounded-full border transition-all shrink-0 ${
                 isPlayingMusic
                   ? 'bg-rose-900/60 border-rose-500 text-rose-200 shadow-[0_0_15px_rgba(225,29,72,0.4)]'
                   : 'glass-card border-white/10 text-rose-200/70 hover:text-white'
@@ -106,7 +106,7 @@ export const Navigation: React.FC<NavigationProps> = ({
             {/* Petals Toggle */}
             <button
               onClick={onTogglePetals}
-              className={`p-2 rounded-full border transition-all ${
+              className={`p-2 rounded-full border transition-all shrink-0 ${
                 petalsEnabled
                   ? 'bg-rose-950/60 border-rose-600 text-rose-300'
                   : 'glass-card border-white/10 text-rose-200/40'
@@ -120,15 +120,15 @@ export const Navigation: React.FC<NavigationProps> = ({
             {/* Envelope Replay */}
             <button
               onClick={onReopenIntro}
-              className="px-3.5 py-1.5 rounded-full glass-card hover:border-champagne-400 text-champagne-200 text-[11px] font-cinzel tracking-wider border border-champagne-400/30 transition-all flex items-center gap-1.5"
+              className="px-3 py-1.5 rounded-full glass-card hover:border-champagne-400 text-champagne-200 text-[10.5px] font-cinzel tracking-wider border border-champagne-400/30 transition-all flex items-center gap-1.5 shrink-0 whitespace-nowrap"
             >
               <Sparkles className="w-3.5 h-3.5 text-champagne-400" />
               <span>Envelope</span>
             </button>
           </div>
 
-          {/* Mobile Hamburger Button */}
-          <div className="flex sm:hidden items-center gap-2">
+          {/* Mobile / Tablet Controls (Visible on screens < 1280px) */}
+          <div className="flex xl:hidden items-center gap-2 shrink-0">
             <button
               onClick={toggleMusic}
               className="p-2 rounded-full glass-card border border-white/10 text-rose-200"
@@ -148,29 +148,29 @@ export const Navigation: React.FC<NavigationProps> = ({
         </div>
       </header>
 
-      {/* Mobile Drawer Menu */}
+      {/* Mobile & Tablet Drawer Menu */}
       {isMobileMenuOpen && (
-        <div className="fixed inset-0 z-30 bg-black/95 backdrop-blur-xl sm:hidden pt-24 px-6 flex flex-col justify-between pb-10">
-          <nav className="flex flex-col space-y-4">
+        <div className="fixed inset-0 z-50 bg-[#0d0307]/98 backdrop-blur-2xl xl:hidden pt-24 px-6 flex flex-col justify-between pb-10 overflow-y-auto">
+          <nav className="flex flex-col space-y-3">
             {navLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="font-cinzel text-lg tracking-[0.16em] text-champagne-100 hover:text-rose-400 transition-colors py-2 border-b border-white/10 uppercase"
+                className="font-cinzel text-lg tracking-[0.16em] text-champagne-100 hover:text-rose-400 transition-colors py-2.5 border-b border-white/10 uppercase"
               >
                 {link.label}
               </a>
             ))}
           </nav>
 
-          <div className="space-y-4 pt-6 border-t border-white/10">
+          <div className="space-y-3 pt-6 border-t border-white/10">
             <button
               onClick={() => {
                 onTogglePetals();
                 setIsMobileMenuOpen(false);
               }}
-              className="w-full py-3 rounded-full glass-card text-rose-200 text-xs font-sans font-medium flex items-center justify-center gap-2"
+              className="w-full py-2.5 rounded-full glass-card text-rose-200 text-xs font-cinzel tracking-wider uppercase flex items-center justify-center gap-2"
             >
               <Flower2 className="w-4 h-4" />
               <span>{petalsEnabled ? 'Petals Enabled' : 'Petals Disabled'}</span>
@@ -181,10 +181,10 @@ export const Navigation: React.FC<NavigationProps> = ({
                 onReopenIntro();
                 setIsMobileMenuOpen(false);
               }}
-              className="w-full py-3 rounded-full bg-rose-800 text-white text-xs font-sans font-medium flex items-center justify-center gap-2"
+              className="w-full py-2.5 rounded-full bg-rose-800 text-champagne-100 text-xs font-cinzel tracking-wider uppercase flex items-center justify-center gap-2 border border-champagne-400/40"
             >
               <Sparkles className="w-4 h-4" />
-              <span>View Envelope Opening Again</span>
+              <span>Re-open Vintage Envelope</span>
             </button>
           </div>
         </div>
