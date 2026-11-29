@@ -18,7 +18,7 @@ export const App: React.FC = () => {
   const [petalsEnabled, setPetalsEnabled] = useState<boolean>(true);
 
   return (
-    <div className="relative min-h-screen bg-[#0e0508] text-[#fdf4f5] overflow-x-hidden selection:bg-[#be123c] selection:text-white">
+    <div className="relative min-h-screen bg-gradient-to-b from-[#fff5f7] via-[#fff9fb] to-[#ffeef2] text-[#4a044e] font-poppins overflow-x-hidden selection:bg-[#f472b6] selection:text-white">
       {/* Floating Rose Petals Layer */}
       {petalsEnabled && <FloatingPetals density={28} />}
 

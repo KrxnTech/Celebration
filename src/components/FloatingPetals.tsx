@@ -40,11 +40,11 @@ export const FloatingPetals: React.FC<FloatingPetalsProps> = ({ density = 25 }) 
     window.addEventListener('resize', handleResize);
 
     const colors = [
-      'rgba(225, 29, 72, 0.45)', // Rose red
-      'rgba(244, 63, 94, 0.4)',  // Soft pink
-      'rgba(251, 113, 133, 0.35)', // Light blush
-      'rgba(253, 226, 228, 0.3)', // Pale rose
-      'rgba(212, 170, 92, 0.25)', // Champagne gold sparkle
+      'rgba(255, 182, 193, 0.65)', // Light cherry blossom pink
+      'rgba(244, 114, 182, 0.55)', // Sakura pink
+      'rgba(251, 113, 133, 0.5)',  // Soft rose pink
+      'rgba(253, 226, 230, 0.75)', // Pale blush white
+      'rgba(255, 255, 255, 0.8)',  // Pure white petal
     ];
 
     const petals: Petal[] = [];

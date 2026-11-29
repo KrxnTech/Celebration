@@ -7,13 +7,29 @@ export default {
   theme: {
     extend: {
       colors: {
+        cherry: {
+          50: '#fff7f9',
+          100: '#ffedf1',
+          200: '#ffd8e1',
+          300: '#fdb5c7',
+          400: '#fb84a4',
+          500: '#f45281',
+          600: '#e12b64',
+          700: '#be194f',
+          800: '#9e1744',
+          900: '#85183d',
+        },
         blush: {
-          50: '#fdf4f5',
-          100: '#fce7ea',
-          200: '#fad2d8',
-          300: '#f5b0bc',
-          400: '#ee8397',
-          500: '#e35874',
+          50: '#fff5f7',
+          100: '#ffe4e9',
+          200: '#fbcfe8',
+          300: '#f9a8d4',
+          400: '#f472b6',
+          500: '#ec4899',
+          600: '#db2777',
+          700: '#be185d',
+          800: '#9d174d',
+          900: '#831843',
         },
         rose: {
           50: '#fff1f2',
@@ -38,32 +54,20 @@ export default {
           600: '#ba8c44',
           700: '#956b34',
         },
-        ivory: {
-          50: '#fffdfa',
-          100: '#fefbf4',
-          200: '#faf3e7',
-          300: '#f3e6cf',
-          400: '#ebd3af',
-        },
-        burgundy: {
-          700: '#58101a',
-          800: '#460b13',
-          900: '#35070e',
-          950: '#200307',
-        }
       },
       fontFamily: {
-        serif: ['"Cormorant Garamond"', 'Playfair Display', 'Georgia', 'serif'],
-        cinzel: ['"Cinzel"', 'serif'],
-        marcellus: ['"Marcellus"', '"Cormorant Garamond"', 'serif'],
-        script: ['"Dancing Script"', '"Alex Brush"', 'cursive'],
+        sans: ['"Poppins"', 'sans-serif'],
+        poppins: ['"Poppins"', 'sans-serif'],
+        serif: ['"Poppins"', 'sans-serif'],
+        cinzel: ['"Poppins"', 'sans-serif'],
+        script: ['"Dancing Script"', 'cursive'],
         handwriting: ['"Caveat"', 'cursive'],
-        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
       },
       animation: {
         'pulse-subtle': 'pulseSubtle 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
         'float-slow': 'floatSlow 6s ease-in-out infinite',
         'spin-slow': 'spin 20s linear infinite',
+        'heartbeat': 'heartbeat 1.5s ease-in-out infinite',
       },
       keyframes: {
         pulseSubtle: {
@@ -73,6 +77,12 @@ export default {
         floatSlow: {
           '0%, 100%': { transform: 'translateY(0px)' },
           '50%': { transform: 'translateY(-10px)' },
+        },
+        heartbeat: {
+          '0%, 100%': { transform: 'scale(1)' },
+          '15%': { transform: 'scale(1.15)' },
+          '30%': { transform: 'scale(1)' },
+          '45%': { transform: 'scale(1.15)' },
         }
       }
     },
