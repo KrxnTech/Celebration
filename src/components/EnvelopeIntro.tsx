@@ -126,7 +126,7 @@ export const EnvelopeIntro: React.FC<EnvelopeIntroProps> = ({ onOpen, herName, m
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={handleEnterWorld}
-                className="px-4 py-1.5 rounded-full bg-rose-700 text-ivory-50 text-xs font-sans font-medium tracking-wide shadow-md hover:bg-rose-800 transition-colors flex items-center gap-1.5"
+                className="px-4 py-2 rounded-full bg-rose-800 text-champagne-100 text-[11px] font-cinzel font-semibold tracking-wider uppercase shadow-md hover:bg-rose-900 transition-colors flex items-center gap-1.5 border border-champagne-400/40"
               >
                 <span>Enter Our World</span>
                 <Heart className="w-3.5 h-3.5 fill-current" />
@@ -223,24 +223,25 @@ export const EnvelopeIntro: React.FC<EnvelopeIntroProps> = ({ onOpen, herName, m
         <div className="mt-14 text-center">
           {stage === 'closed' ? (
             <motion.button
-              whileHover={{ scale: 1.04, boxShadow: '0 0 30px rgba(225, 29, 72, 0.4)' }}
+              whileHover={{ scale: 1.04, boxShadow: '0 0 30px rgba(225, 29, 72, 0.5)' }}
               whileTap={{ scale: 0.96 }}
               onClick={handleOpenEnvelope}
-              className="group relative px-8 py-3.5 rounded-full bg-gradient-to-r from-rose-700 via-rose-600 to-rose-800 text-ivory-50 font-serif text-lg tracking-wide shadow-[0_10px_30px_rgba(225,29,72,0.35)] border border-champagne-400/30 transition-all flex items-center gap-3 mx-auto"
+              className="group relative px-9 py-4 rounded-full bg-gradient-to-r from-rose-700 via-rose-600 to-rose-800 text-champagne-100 font-cinzel text-sm sm:text-base font-semibold tracking-[0.16em] uppercase shadow-[0_10px_30px_rgba(225,29,72,0.4)] border border-champagne-400/40 transition-all flex items-center gap-3 mx-auto"
             >
-              <Heart className="w-5 h-5 text-champagne-200 fill-current animate-heartbeat" />
-              <span>Open Your Little Surprise ❤️</span>
+              <Heart className="w-4 h-4 text-champagne-300 fill-current animate-heartbeat" />
+              <span>Open Your Little Surprise</span>
+              <span className="text-base">❤️</span>
             </motion.button>
           ) : stage === 'revealed' ? (
             <motion.p
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              className="text-champagne-200/80 font-serif italic text-sm"
+              className="text-champagne-200/80 font-cinzel text-xs tracking-wider uppercase"
             >
               Click &ldquo;Enter Our World&rdquo; on the card to begin your journey.
             </motion.p>
           ) : (
-            <p className="text-rose-300/70 font-serif italic text-sm animate-pulse">
+            <p className="text-rose-300/70 font-cinzel text-xs tracking-widest uppercase animate-pulse">
               Unsealing with all my love...
             </p>
           )}
@@ -248,7 +249,7 @@ export const EnvelopeIntro: React.FC<EnvelopeIntroProps> = ({ onOpen, herName, m
           {/* Bypass link for quick re-visits */}
           <button
             onClick={onOpen}
-            className="mt-6 text-xs text-rose-300/50 hover:text-champagne-300 transition-colors underline underline-offset-4 font-sans block mx-auto"
+            className="mt-6 text-[11px] text-rose-300/60 hover:text-champagne-300 transition-colors underline underline-offset-4 font-cinzel tracking-[0.16em] uppercase block mx-auto"
           >
             Skip directly to our story &rarr;
           </button>
