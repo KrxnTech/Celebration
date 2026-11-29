@@ -8,7 +8,6 @@ import { LoveLetterSection } from './components/LoveLetterSection';
 import { ScienceCityMap } from './components/ScienceCityMap';
 import { MemoryJournal } from './components/MemoryJournal';
 import { PhotoGallery } from './components/PhotoGallery';
-import { MusicPlayer } from './components/MusicPlayer';
 import { PersonalPhraseSection } from './components/PersonalPhraseSection';
 import { RelationshipTimeline } from './components/RelationshipTimeline';
 import { FuturePromisesSection } from './components/FuturePromisesSection';
@@ -62,10 +61,6 @@ export const App: React.FC = () => {
             />
             <PhotoGallery
               photos={relationshipData.gallery}
-              herName={relationshipData.couple.herName}
-            />
-            <MusicPlayer
-              song={relationshipData.song}
               herName={relationshipData.couple.herName}
             />
             <PersonalPhraseSection

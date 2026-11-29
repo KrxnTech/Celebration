@@ -61,12 +61,16 @@ export const EnvelopeIntro: React.FC<EnvelopeIntroProps> = ({ onOpen, herName, m
       </div>
 
       <div className="relative z-20 flex flex-col items-center max-w-lg w-full">
-        {/* Subtle greeting */}
+        {/* Subtle greeting (Fades out when letter is revealed so card is cleanly centered) */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: 'easeOut' }}
-          className="text-center mb-8 px-4"
+          animate={
+            stage === 'revealed'
+              ? { opacity: 0, y: -20, pointerEvents: 'none' }
+              : { opacity: 1, y: 0 }
+          }
+          transition={{ duration: 0.6, ease: 'easeOut' }}
+          className="text-center mb-6 px-4"
         >
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-950/60 border border-rose-800/40 text-rose-300/90 text-xs tracking-widest uppercase mb-3 font-sans">
             <Sparkles className="w-3.5 h-3.5 text-champagne-400 animate-spin-slow" />
@@ -78,7 +82,7 @@ export const EnvelopeIntro: React.FC<EnvelopeIntroProps> = ({ onOpen, herName, m
         </motion.div>
 
         {/* 3D Envelope Container */}
-        <div className="relative w-80 sm:w-96 h-60 perspective-[1200px]">
+        <div className="relative w-80 sm:w-96 h-64 perspective-[1200px]">
           {/* Back pocket base */}
           <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-[#2f111a] via-[#1f0a12] to-[#16060c] border border-champagne-500/30 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.85)] flex items-center justify-center overflow-hidden">
             {/* Subtle vintage envelope inner pattern */}
@@ -88,48 +92,48 @@ export const EnvelopeIntro: React.FC<EnvelopeIntroProps> = ({ onOpen, herName, m
             </div>
           </div>
 
-          {/* Letter emerging from inside */}
+          {/* Letter emerging from inside (Cleanly centered & prominent) */}
           <motion.div
             initial={{ y: 0, opacity: 0, scale: 0.9 }}
             animate={
               stage === 'revealed'
-                ? { y: -80, opacity: 1, scale: 1, zIndex: 30 }
+                ? { y: -45, opacity: 1, scale: 1.06, zIndex: 30 }
                 : stage === 'opening'
-                ? { y: -30, opacity: 0.8, scale: 0.95, zIndex: 30 }
+                ? { y: -20, opacity: 0.8, scale: 0.95, zIndex: 30 }
                 : { y: 0, opacity: 0, zIndex: 5 }
             }
             transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute -inset-x-2 -bottom-2 h-64 paper-texture rounded-xl p-6 text-burgundy-950 shadow-2xl flex flex-col justify-between border border-champagne-400/40"
+            className="absolute -inset-x-4 sm:-inset-x-8 -bottom-3 sm:-bottom-4 min-h-[295px] paper-texture rounded-2xl p-6 sm:p-7 text-burgundy-950 shadow-[0_25px_60px_rgba(0,0,0,0.7)] flex flex-col justify-between border-2 border-[#dfc5a0]"
           >
             <div>
               <div className="flex justify-between items-center border-b border-burgundy-900/15 pb-2 mb-3">
-                <span className="font-sans text-[10px] tracking-widest uppercase text-burgundy-800/70 font-semibold">
+                <span className="font-cinzel text-[10px] tracking-widest uppercase text-burgundy-800/80 font-bold">
                   Personal Invitation
                 </span>
-                <span className="font-sans text-[11px] text-rose-800 font-medium">
+                <span className="font-sans text-[11px] text-rose-800 font-semibold">
                   29 November 2026
                 </span>
               </div>
-              <h3 className="font-script text-3xl text-rose-900 font-bold mb-1">
+              <h3 className="font-script text-3xl sm:text-4xl text-rose-900 font-bold mb-1.5 leading-tight">
                 Welcome to OUR STORY, {herName}.
               </h3>
-              <p className="font-serif italic text-sm text-burgundy-900/80 leading-relaxed">
+              <p className="font-serif italic text-sm sm:text-base text-burgundy-900/90 leading-relaxed">
                 365 days ago, a simple LinkedIn connection became the sweetest blessing of my life.
               </p>
             </div>
 
-            <div className="pt-2 border-t border-burgundy-900/15 flex items-center justify-between">
-              <span className="font-handwriting text-lg text-rose-800">
+            <div className="pt-3 border-t border-burgundy-900/15 flex flex-col sm:flex-row items-center justify-between gap-3">
+              <span className="font-handwriting text-xl text-rose-900 font-bold whitespace-nowrap">
                 With all my love, {myName} ❤️
               </span>
               <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+                whileHover={{ scale: 1.04, boxShadow: '0 0 20px rgba(190, 18, 60, 0.45)' }}
+                whileTap={{ scale: 0.96 }}
                 onClick={handleEnterWorld}
-                className="px-4 py-2 rounded-full bg-rose-800 text-champagne-100 text-[11px] font-cinzel font-semibold tracking-wider uppercase shadow-md hover:bg-rose-900 transition-colors flex items-center gap-1.5 border border-champagne-400/40"
+                className="w-full sm:w-auto px-6 py-2.5 rounded-full bg-gradient-to-r from-rose-700 via-rose-600 to-rose-800 text-white text-xs font-cinzel font-semibold tracking-wider uppercase shadow-md hover:from-rose-800 hover:to-rose-900 transition-all flex items-center justify-center gap-2 border border-champagne-400/40 whitespace-nowrap shrink-0"
               >
-                <span>Enter Our World</span>
-                <Heart className="w-3.5 h-3.5 fill-current" />
+                <span className="whitespace-nowrap">Enter Our World</span>
+                <Heart className="w-3.5 h-3.5 fill-current shrink-0" />
               </motion.button>
             </div>
           </motion.div>
@@ -220,7 +224,7 @@ export const EnvelopeIntro: React.FC<EnvelopeIntroProps> = ({ onOpen, herName, m
         </div>
 
         {/* Action Button & Instructions */}
-        <div className="mt-14 text-center">
+        <div className="mt-12 text-center min-h-[50px] flex items-center justify-center">
           {stage === 'closed' ? (
             <motion.button
               whileHover={{ scale: 1.04, boxShadow: '0 0 30px rgba(225, 29, 72, 0.5)' }}
@@ -232,27 +236,11 @@ export const EnvelopeIntro: React.FC<EnvelopeIntroProps> = ({ onOpen, herName, m
               <span>Open Your Little Surprise</span>
               <span className="text-base">❤️</span>
             </motion.button>
-          ) : stage === 'revealed' ? (
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="text-champagne-200/80 font-cinzel text-xs tracking-wider uppercase"
-            >
-              Click &ldquo;Enter Our World&rdquo; on the card to begin your journey.
-            </motion.p>
-          ) : (
+          ) : stage === 'revealed' ? null : (
             <p className="text-rose-300/70 font-cinzel text-xs tracking-widest uppercase animate-pulse">
               Unsealing with all my love...
             </p>
           )}
-
-          {/* Bypass link for quick re-visits */}
-          <button
-            onClick={onOpen}
-            className="mt-6 text-[11px] text-rose-300/60 hover:text-champagne-300 transition-colors underline underline-offset-4 font-cinzel tracking-[0.16em] uppercase block mx-auto"
-          >
-            Skip directly to our story &rarr;
-          </button>
         </div>
       </div>
     </div>

@@ -39,7 +39,6 @@ export const Navigation: React.FC<NavigationProps> = ({
     { label: 'Our Place', href: '#our-place' },
     { label: 'Journal', href: '#our-journal' },
     { label: 'Gallery', href: '#our-gallery' },
-    { label: 'Song', href: '#our-song' },
     { label: 'Kab Milenge', href: '#our-message' },
     { label: 'Timeline', href: '#our-timeline' },
     { label: 'Promises', href: '#our-promises' },
@@ -86,22 +85,8 @@ export const Navigation: React.FC<NavigationProps> = ({
             ))}
           </nav>
 
-          {/* Desktop Controls (Music, Petals, Envelope Replay) */}
+          {/* Desktop Controls (Petals, Envelope Replay) */}
           <div className="hidden xl:flex items-center gap-2.5 shrink-0 whitespace-nowrap">
-            {/* Music Toggle */}
-            <button
-              onClick={toggleMusic}
-              className={`p-2 rounded-full border transition-all shrink-0 ${
-                isPlayingMusic
-                  ? 'bg-rose-900/60 border-rose-500 text-rose-200 shadow-[0_0_15px_rgba(225,29,72,0.4)]'
-                  : 'glass-card border-white/10 text-rose-200/70 hover:text-white'
-              }`}
-              title={isPlayingMusic ? 'Mute Music' : 'Play Background Music'}
-              aria-label="Toggle Music"
-            >
-              {isPlayingMusic ? <Volume2 className="w-4 h-4 animate-pulse" /> : <VolumeX className="w-4 h-4" />}
-            </button>
-
             {/* Petals Toggle */}
             <button
               onClick={onTogglePetals}
@@ -128,14 +113,6 @@ export const Navigation: React.FC<NavigationProps> = ({
 
           {/* Mobile / Tablet Controls (Visible on screens < 1280px) */}
           <div className="flex xl:hidden items-center gap-2 shrink-0">
-            <button
-              onClick={toggleMusic}
-              className="p-2 rounded-full glass-card border border-white/10 text-rose-200"
-              aria-label="Toggle Music"
-            >
-              {isPlayingMusic ? <Volume2 className="w-4 h-4 text-rose-400" /> : <VolumeX className="w-4 h-4" />}
-            </button>
-
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className="p-2 rounded-full glass-card border border-white/10 text-rose-200"
