@@ -7,7 +7,7 @@
 
 class RomanticAudioManager {
   private audioElement: HTMLAudioElement | null = null;
-  private audioSrc = '/audio/30 Minutes With ARIJIT SINGH.mp3';
+  private audioSrc = './audio/30 Minutes With ARIJIT SINGH.mp3';
   private currentVolume = 0.08; // 8% volume (in the 5%-10% range)
   private isAudioPlaying = false;
   private listeners: ((playing: boolean) => void)[] = [];

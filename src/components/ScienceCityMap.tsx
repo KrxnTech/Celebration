@@ -151,7 +151,7 @@ export const ScienceCityMap: React.FC<ScienceCityMapProps> = ({ location, herNam
           <div className="bg-white/90 backdrop-blur-md rounded-2xl p-5 border border-pink-200 shadow-lg shadow-pink-100/40 flex flex-col">
             <div className="relative w-full h-48 rounded-xl overflow-hidden bg-[#fff8fa] border border-pink-100 flex items-center justify-center p-1 group">
               <img
-                src="/images/gallery/Screenshot 2026-11-29 082350.png"
+                src="./images/gallery/Screenshot 2026-11-29 082350.png"
                 alt="Hettu & Krishuuu at Science City"
                 className="w-full h-full object-contain rounded-lg group-hover:scale-105 transition-transform duration-300"
               />

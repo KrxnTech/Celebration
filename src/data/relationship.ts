@@ -325,7 +325,7 @@ export const relationshipData: RelationshipConfig = {
       date: "A Day to Remember",
       caption: "Two smiling faces and a world of happiness between us",
       location: "In Each Other's Arms",
-      image: "/images/gallery/Screenshot 2026-11-29 081308.png",
+      image: "./images/gallery/Screenshot 2026-11-29 081308.png",
       aspectRatio: "landscape",
     },
     {
@@ -334,7 +334,7 @@ export const relationshipData: RelationshipConfig = {
       date: "Our Beautiful Hug",
       caption: "Wrapping you tight in my arms and never wanting to let go",
       location: "Under The Bamboo Trees",
-      image: "/images/gallery/Screenshot 2026-11-29 081414.png",
+      image: "./images/gallery/Screenshot 2026-11-29 081414.png",
       aspectRatio: "portrait",
     },
     {
@@ -343,7 +343,7 @@ export const relationshipData: RelationshipConfig = {
       date: "Sweet Dreams",
       caption: "Resting close, wrapped in warmth, the safest place in the world",
       location: "Our Warm Cocoon",
-      image: "/images/gallery/Screenshot 2026-11-29 082306.png",
+      image: "./images/gallery/Screenshot 2026-11-29 082306.png",
       aspectRatio: "landscape",
     },
     {
@@ -352,7 +352,7 @@ export const relationshipData: RelationshipConfig = {
       date: "Daily Video Calls",
       caption: "Silly faces, sleepy eyes, and pure happiness in every frame",
       location: "Across Every Call",
-      image: "/images/gallery/Screenshot 2026-11-29 082317.png",
+      image: "./images/gallery/Screenshot 2026-11-29 082317.png",
       aspectRatio: "portrait",
     },
     {
@@ -361,7 +361,7 @@ export const relationshipData: RelationshipConfig = {
       date: "Playful Moments",
       caption: "When you gently fix my hair and make every moment adorable",
       location: "Sunny Afternoon",
-      image: "/images/gallery/Screenshot 2026-11-29 082322.png",
+      image: "./images/gallery/Screenshot 2026-11-29 082322.png",
       aspectRatio: "landscape",
     },
     {
@@ -370,7 +370,7 @@ export const relationshipData: RelationshipConfig = {
       date: "My Safest Comfort",
       caption: "Your cheek on my shoulder, where all worries disappear",
       location: "Greenery Walk",
-      image: "/images/gallery/Screenshot 2026-11-29 082328.png",
+      image: "./images/gallery/Screenshot 2026-11-29 082328.png",
       aspectRatio: "landscape",
     },
     {
@@ -379,7 +379,7 @@ export const relationshipData: RelationshipConfig = {
       date: "Together In Nature",
       caption: "Bright sunshine, green trees, and your sparkling smile",
       location: "Park Walk",
-      image: "/images/gallery/Screenshot 2026-11-29 082335.png",
+      image: "./images/gallery/Screenshot 2026-11-29 082335.png",
       aspectRatio: "landscape",
     },
     {
@@ -388,7 +388,7 @@ export const relationshipData: RelationshipConfig = {
       date: "Pure Serenity",
       caption: "Resting my head in your lap under the bamboo forest shade",
       location: "Bamboo Grove",
-      image: "/images/gallery/Screenshot 2026-11-29 082340.png",
+      image: "./images/gallery/Screenshot 2026-11-29 082340.png",
       aspectRatio: "landscape",
     },
     {
@@ -397,7 +397,7 @@ export const relationshipData: RelationshipConfig = {
       date: "Laughter & Silliness",
       caption: "Only you can tie my hair like this and make me smile this wide",
       location: "Playful Afternoon",
-      image: "/images/gallery/Screenshot 2026-11-29 082345.png",
+      image: "./images/gallery/Screenshot 2026-11-29 082345.png",
       aspectRatio: "landscape",
     },
     {
@@ -406,7 +406,7 @@ export const relationshipData: RelationshipConfig = {
       date: "Science City, Thaltej",
       caption: "Surrounded by a thousand reflections, but my eyes only see you",
       location: "Science City, Ahmedabad",
-      image: "/images/gallery/Screenshot 2026-11-29 082350.png",
+      image: "./images/gallery/Screenshot 2026-11-29 082350.png",
       aspectRatio: "landscape",
     },
     {
@@ -415,7 +415,7 @@ export const relationshipData: RelationshipConfig = {
       date: "Our Coordinated Date",
       caption: "Two hearts dressed in black, leaning in close with endless love",
       location: "Special Evening",
-      image: "/images/gallery/Screenshot 2026-11-29 082356.png",
+      image: "./images/gallery/Screenshot 2026-11-29 082356.png",
       aspectRatio: "portrait",
     },
   ],
